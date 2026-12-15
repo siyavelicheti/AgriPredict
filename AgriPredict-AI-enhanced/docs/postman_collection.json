@@ -1,0 +1,159 @@
+{
+  "info": {
+    "name": "AgriPredict AI REST API",
+    "description": "Postman Collection for AgriPredict AI Crop Price Prediction and Decision Support System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8000/health"
+          }
+        },
+        {
+          "name": "Readiness Check",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8000/ready"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crops & Markets",
+      "item": [
+        {
+          "name": "List All Crops",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8000/api/crops"
+          }
+        },
+        {
+          "name": "List Markets",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8000/api/markets"
+          }
+        },
+        {
+          "name": "Get Soil Data",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8000/api/soil?market_id=1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Prices & Forecasting",
+      "item": [
+        {
+          "name": "Historical Price Time Series",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8000/api/prices/history?crop_id=1&market_id=1&page=1&limit=50"
+          }
+        },
+        {
+          "name": "Compare Mandi Prices",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8000/api/prices/compare?crop_id=1"
+          }
+        },
+        {
+          "name": "Generate Forecast (30 Days)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"crop_id\": 1, \"market_id\": 1, \"horizon_days\": 30}"
+            },
+            "url": "http://localhost:8000/api/predict"
+          }
+        },
+        {
+          "name": "Forecast History",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8000/api/predictions"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Decision Support & Economics",
+      "item": [
+        {
+          "name": "Multi-Factor Crop Recommendation",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"market_id\": 1, \"season\": \"Kharif\", \"acres\": 5.0}"
+            },
+            "url": "http://localhost:8000/api/recommend"
+          }
+        },
+        {
+          "name": "Profit Calculator",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"acres\": 5.0, \"price_per_quintal\": 2500.0, \"yield_per_acre\": 20.0, \"cost_per_acre\": 25000.0}"
+            },
+            "url": "http://localhost:8000/api/profit"
+          }
+        },
+        {
+          "name": "What-If Scenario Simulation",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"acres\": 5.0, \"base_price\": 2500.0, \"base_yield\": 20.0, \"base_cost\": 25000.0, \"price_change_pct\": 10.0, \"weather_scenario\": \"Ideal Conditions\"}"
+            },
+            "url": "http://localhost:8000/api/scenarios"
+          }
+        },
+        {
+          "name": "Price Risk Analysis",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"crop_id\": 1, \"market_id\": 1, \"window_days\": 90}"
+            },
+            "url": "http://localhost:8000/api/risk"
+          }
+        },
+        {
+          "name": "Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8000/api/dashboard?market_id=1"
+          }
+        },
+        {
+          "name": "Holdout Model Metrics",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8000/api/model/metrics"
+          }
+        }
+      ]
+    }
+  ]
+}

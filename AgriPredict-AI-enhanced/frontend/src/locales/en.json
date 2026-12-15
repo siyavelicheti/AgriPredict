@@ -1,0 +1,48 @@
+{
+  "app": {
+    "name": "AgriPredict AI",
+    "tagline": "Smart Crop Selection & Price Forecasting",
+    "disclaimer": "Synthetic Data / Demo Mode — Forecasts are simulated for demonstration purposes and not real agricultural advice.",
+    "demo_badge": "Synthetic Data / Demo Mode"
+  },
+  "nav": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "forecast": "Price Forecasting",
+    "recommendations": "Crop Selection",
+    "profit": "Profit Calculator",
+    "markets": "Market Comparison",
+    "weather": "Weather Analysis",
+    "risk": "Risk Analysis",
+    "scenarios": "What-If Scenarios",
+    "model_performance": "Model Performance",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "landing": {
+    "hero_title": "Intelligent Crop Price Prediction & Crop Selection",
+    "hero_subtitle": "Empowering agricultural decisions with data-driven price forecasting, crop ranking, and profit estimation.",
+    "cta_dashboard": "Open Dashboard",
+    "cta_forecast": "Explore Forecasts",
+    "cta_recommendations": "Find Recommended Crops",
+    "problem_title": "The Agricultural Problem",
+    "problem_desc": "Farmers face price volatility, uncertain harvest values, and complex crop choices. AgriPredict AI analyzes historical patterns, market demand, and agro-climatic conditions to assist planning.",
+    "features_title": "Core Capabilities",
+    "feature_forecast": "Harvest Price Forecasting",
+    "feature_forecast_desc": "30, 60, and 90-day direct regression predictions with empirical uncertainty intervals.",
+    "feature_recommend": "Multi-Factor Crop Ranking",
+    "feature_recommend_desc": "Weighted recommendation based on projected profit, soil, weather suitability, and risk.",
+    "feature_profit": "Cultivation Profit & ROI",
+    "feature_profit_desc": "Estimate acreage yield, revenue, cultivation expenses, break-even prices, and return on investment.",
+    "status_connected": "Backend API Connected",
+    "status_disconnected": "Backend API Disconnected / Connecting..."
+  },
+  "common": {
+    "loading": "Loading...",
+    "retry": "Retry",
+    "error": "An error occurred",
+    "currency_symbol": "₹",
+    "price_unit": "₹/quintal",
+    "acre_unit": "acres"
+  }
+}
